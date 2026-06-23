@@ -1,0 +1,2462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="月野 LUNALAB">
+  <meta name="theme-color" content="#f5eee7">
+  <title>月野 LUNALAB 店铺经营系统</title>
+  <style>
+:root {
+  --bg: #f7f0e8;
+  --paper: #fffaf5;
+  --card: #fffdf9;
+  --card-strong: #fdf6ef;
+  --ink: #4d423c;
+  --soft-ink: #86786f;
+  --muted: #a7988e;
+  --line: #eadfd5;
+  --rose: #d8a8a7;
+  --rose-strong: #b97878;
+  --coffee: #9a7b64;
+  --gold: #d8bd80;
+  --cream: #f4e6d6;
+  --shadow: 0 18px 45px rgba(125, 99, 80, 0.13);
+  --soft-shadow: 0 10px 24px rgba(125, 99, 80, 0.09);
+  --radius: 22px;
+  --small-radius: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 18% 10%, rgba(255, 250, 245, 0.9), transparent 30%),
+    linear-gradient(135deg, #f8f0e7 0%, #f5ece5 45%, #f2e8df 100%);
+  min-height: 100vh;
+  letter-spacing: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 24px 18px;
+  background: rgba(255, 250, 245, 0.72);
+  backdrop-filter: blur(18px);
+  border-right: 1px solid rgba(234, 223, 213, 0.9);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 22px;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e9c3c0, #f6e8d7);
+  color: #7d5d58;
+  font-weight: 700;
+  box-shadow: var(--soft-shadow);
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand strong {
+  font-size: 16px;
+}
+
+.brand small {
+  color: var(--soft-ink);
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.nav-list {
+  display: grid;
+  gap: 8px;
+}
+
+.nav-item {
+  border: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 15px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--soft-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-item.active,
+.nav-item:hover {
+  color: var(--ink);
+  background: #fff7f2;
+  box-shadow: var(--soft-shadow);
+}
+
+.main {
+  padding: 28px clamp(18px, 3vw, 42px) 44px;
+  min-width: 0;
+}
+
+.topbar,
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.topbar h1,
+.section-heading h2,
+.panel h3 {
+  margin: 0;
+}
+
+.topbar h1 {
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 750;
+}
+
+.section-heading h2 {
+  font-size: clamp(22px, 2.4vw, 30px);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--rose-strong);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--soft-ink);
+  margin: 0;
+  line-height: 1.7;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.panel {
+  background: rgba(255, 253, 249, 0.86);
+  border: 1px solid rgba(234, 223, 213, 0.84);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+.panel.flat {
+  padding: 0;
+  overflow: hidden;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel-title p {
+  margin: 5px 0 0;
+  color: var(--soft-ink);
+  line-height: 1.5;
+}
+
+.line-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #966e68;
+  background: #f6e5df;
+}
+
+.top-actions,
+.form-actions,
+.crystal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.primary-btn,
+.secondary-btn,
+.ghost-btn,
+.danger-btn {
+  border: 0;
+  min-height: 44px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.primary-btn {
+  color: #fffdf9;
+  background: linear-gradient(135deg, #c99392, #aa766f);
+  box-shadow: 0 12px 24px rgba(178, 116, 110, 0.25);
+}
+
+.secondary-btn {
+  color: #715348;
+  background: #f4dfd6;
+}
+
+.ghost-btn {
+  color: var(--coffee);
+  background: #fff8f1;
+  border: 1px solid var(--line);
+}
+
+.danger-btn {
+  color: #9c5656;
+  background: #f8e5e2;
+}
+
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.wide-btn {
+  width: 100%;
+}
+
+.align-end {
+  align-self: end;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.metric-card {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 253, 249, 0.9);
+  border: 1px solid rgba(234, 223, 213, 0.8);
+  box-shadow: var(--soft-shadow);
+}
+
+.metric-card small {
+  color: var(--soft-ink);
+}
+
+.metric-card strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 24px;
+}
+
+.split-grid,
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: rgba(255, 251, 247, 0.95);
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 4px rgba(216, 168, 167, 0.16);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.filter-bar > * {
+  flex: 1 1 160px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-grid.compact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: var(--soft-ink);
+  font-size: 13px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 920px;
+}
+
+th,
+td {
+  padding: 13px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+th {
+  color: var(--coffee);
+  background: #fbf1e8;
+  font-size: 12px;
+}
+
+td {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.slim {
+  margin: 16px 0;
+}
+
+.summary-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #fff7f1;
+  color: var(--coffee);
+  border: 1px solid var(--line);
+}
+
+.soft-list {
+  display: grid;
+  gap: 10px;
+}
+
+.soft-item {
+  padding: 12px 14px;
+  border-radius: 15px;
+  background: #fff8f2;
+  border: 1px solid #f0e4d8;
+}
+
+.category-share {
+  display: grid;
+  gap: 12px;
+}
+
+.share-row {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.share-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #f1e4d8;
+  overflow: hidden;
+}
+
+.share-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #deb5ad, #d5be88);
+}
+
+.thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: linear-gradient(145deg, #fbefe7, #ecd4d0);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #f7e8df;
+  color: #8c625b;
+  font-size: 12px;
+}
+
+.sale-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sale-summary span {
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--coffee);
+  background: #fff7f0;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.customer-card,
+.review-card {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 253, 249, 0.9);
+  border: 1px solid var(--line);
+  box-shadow: var(--soft-shadow);
+}
+
+.customer-card h3,
+.review-card h3 {
+  margin: 0 0 8px;
+}
+
+.history-box {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #fff7f1;
+}
+
+.crystal-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.88fr) minmax(420px, 1.12fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.crystal-left,
+.crystal-right {
+  display: grid;
+  gap: 18px;
+}
+
+.crystal-form {
+  display: grid;
+  gap: 14px;
+}
+
+.analysis-card {
+  display: grid;
+  gap: 16px;
+}
+
+.analysis-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mini-stat {
+  padding: 13px;
+  border-radius: 16px;
+  background: #fff8f2;
+  border: 1px solid #f0e4d8;
+}
+
+.mini-stat small {
+  display: block;
+  color: var(--soft-ink);
+  margin-bottom: 6px;
+}
+
+.radar-wrap {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.radar {
+  width: 230px;
+  height: 230px;
+  max-width: 100%;
+}
+
+.element-list {
+  display: grid;
+  gap: 9px;
+}
+
+.element-chip {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 999px;
+  background: #fff8f2;
+  border: 1px solid #f0e4d8;
+}
+
+.element-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.color-dots {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.color-dot-btn {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--soft-shadow);
+  cursor: pointer;
+  color: #4d423c;
+  font-size: 11px;
+  text-shadow: 0 1px 1px rgba(255,255,255,0.8);
+}
+
+.color-dot-btn.active {
+  outline: 3px solid rgba(185, 122, 118, 0.28);
+  transform: translateY(-1px);
+}
+
+.recommendation-list {
+  display: grid;
+  gap: 16px;
+}
+
+.rec-card {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px;
+  border-radius: 20px;
+  background: #fff9f4;
+  border: 1px solid #f0e3d8;
+}
+
+.rec-card.is-dimmed {
+  opacity: 0.38;
+}
+
+.crystal-art {
+  min-height: 178px;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fff8f2, #ead1cf 58%, #f1dfc5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.52);
+}
+
+.crystal-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 178px;
+}
+
+.rec-content h4 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.keyword-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.rec-content p {
+  margin: 7px 0;
+  line-height: 1.65;
+  color: var(--soft-ink);
+}
+
+.rec-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.empty-state {
+  padding: 26px;
+  border-radius: 18px;
+  background: #fff8f2;
+  color: var(--soft-ink);
+  text-align: center;
+}
+
+.empty-state h3 {
+  color: var(--ink);
+}
+
+.empty-state.compact {
+  padding: 18px;
+}
+
+.disclaimer {
+  margin: 18px 0 0;
+  color: var(--soft-ink);
+  line-height: 1.8;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 250, 245, 0.72);
+  border: 1px solid var(--line);
+}
+
+.report-card {
+  display: none;
+  margin-top: 20px;
+  background: #fffdf9;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.report-card.active {
+  display: block;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+
+.report-section {
+  margin: 16px 0;
+}
+
+.report-section h4 {
+  margin: 0 0 8px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(18px);
+  opacity: 0;
+  pointer-events: none;
+  color: #fff;
+  background: rgba(83, 66, 60, 0.92);
+  padding: 12px 18px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  transition: 0.24s ease;
+  z-index: 20;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 1060px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: auto 0 0;
+    height: auto;
+    z-index: 15;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    border-right: 0;
+    border-top: 1px solid rgba(234, 223, 213, 0.9);
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .nav-list {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+  }
+
+  .nav-item {
+    flex: 0 0 auto;
+    text-align: center;
+    min-width: 98px;
+  }
+
+  .main {
+    padding-bottom: 104px;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .crystal-layout,
+  .split-grid,
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid,
+  .form-grid.compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .main {
+    padding: 18px 14px 108px;
+  }
+
+  .topbar,
+  .section-heading,
+  .report-header {
+    display: grid;
+  }
+
+  .metric-grid,
+  .form-grid,
+  .form-grid.compact,
+  .analysis-overview,
+  .radar-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .rec-card {
+    grid-template-columns: 1fr;
+  }
+
+  .crystal-art {
+    min-height: 160px;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .sidebar,
+  .topbar,
+  .section-heading,
+  .crystal-layout,
+  .disclaimer,
+  .toast,
+  .view:not(#view-crystal),
+  #view-crystal > :not(.report-card) {
+    display: none !important;
+  }
+
+  .app-shell,
+  .main,
+  .view.active {
+    display: block;
+    padding: 0;
+    min-height: auto;
+  }
+
+  #view-crystal {
+    display: block !important;
+  }
+
+  .report-card {
+    display: block !important;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 22mm;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">月</span>
+        <div>
+          <strong>月野 LUNALAB</strong>
+          <small>店铺经营系统</small>
+        </div>
+      </div>
+      <nav class="nav-list" id="navList" aria-label="主要导航">
+        <button class="nav-item active" data-view="dashboard">首页看板</button>
+        <button class="nav-item" data-view="sku">SKU 货盘</button>
+        <button class="nav-item" data-view="newProduct">新增商品</button>
+        <button class="nav-item" data-view="sale">销售开单</button>
+        <button class="nav-item" data-view="sales">销售记录</button>
+        <button class="nav-item" data-view="inventory">库存管理</button>
+        <button class="nav-item" data-view="customers">顾客记录</button>
+        <button class="nav-item" data-view="review">补货复盘</button>
+        <button class="nav-item" data-view="crystal">生日水晶推荐</button>
+        <button class="nav-item" data-view="backup">数据备份</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Local Boutique Studio</p>
+          <h1>月野 LUNALAB 店铺经营系统</h1>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-btn" id="seedDemoBtn" type="button">载入示例</button>
+          <button class="primary-btn" data-jump="newProduct" type="button">新增商品</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Boss Dashboard</p>
+            <h2>老板经营看板</h2>
+          </div>
+          <p class="muted">今日、月度、库存和热卖款自动汇总。</p>
+        </div>
+        <div class="metric-grid" id="dashboardMetrics"></div>
+        <div class="split-grid">
+          <article class="panel">
+            <h3>品类销售占比</h3>
+            <div id="categoryShare" class="category-share"></div>
+          </article>
+          <article class="panel">
+            <h3>热卖款排行 Top 10</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>SKU</th><th>产品名</th><th>已售</th><th>销售额</th><th>利润</th></tr></thead>
+                <tbody id="hotSkuRows"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+        <div class="split-grid">
+          <article class="panel">
+            <h3>滞销款提醒</h3>
+            <div id="slowList" class="soft-list"></div>
+          </article>
+          <article class="panel">
+            <h3>补货提醒</h3>
+            <div id="restockList" class="soft-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-sku">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Product Board</p>
+            <h2>SKU 货盘表</h2>
+          </div>
+          <button class="primary-btn" data-jump="newProduct" type="button">新增商品</button>
+        </div>
+        <div class="filter-bar">
+          <input id="skuSearch" type="search" placeholder="搜索 SKU / 产品名 / 风格">
+          <select id="skuCategoryFilter"></select>
+          <select id="skuStatusFilter"></select>
+        </div>
+        <div class="table-wrap panel flat">
+          <table>
+            <thead>
+              <tr><th>图片</th><th>SKU</th><th>SKU分类</th><th>产品名</th><th>品类</th><th>风格</th><th>颜色</th><th>尺码</th><th>材质</th><th>成本</th><th>标价</th><th>库存</th><th>状态</th><th>备注</th></tr>
+            </thead>
+            <tbody id="skuRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="view" id="view-newProduct">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">New Product</p>
+            <h2>新增商品</h2>
+          </div>
+          <p class="muted">可手动填写 SKU；不填写时按 SKU 分类自动生成编号。</p>
+        </div>
+        <form class="panel form-grid" id="productForm">
+          <input type="hidden" id="prefillSource">
+          <label>SKU 分类<select id="skuType" required></select></label>
+          <label>自定义 SKU 编号<input id="customSkuId" placeholder="可选，例如 SH-008"></label>
+          <label>产品名称<input id="productName" required placeholder="例如：白水晶净化手链"></label>
+          <label>品类<select id="category" required></select></label>
+          <label>风格<input id="style" placeholder="温柔 / 韩系 / 生日定制"></label>
+          <label>颜色<input id="color" placeholder="白色 / 粉色 / 茶色"></label>
+          <label>尺码<input id="size" placeholder="XS/S/M/L 或手围/圈口"></label>
+          <label>长度<input id="length" placeholder="短款 / 中长款 / 长款"></label>
+          <label>材质<input id="material" placeholder="天然水晶 / 925银 / 珍珠"></label>
+          <label>成本价<input id="costPrice" type="number" min="0" step="0.01" placeholder="0.00"></label>
+          <label>标价<input id="tagPrice" type="number" min="0" step="0.01" placeholder="0.00"></label>
+          <label>初始库存<input id="initialStock" type="number" min="0" step="1" value="1"></label>
+          <label>状态<select id="status"></select></label>
+          <label>供应商 / 拿货地<input id="supplier" placeholder="市场 / 工作室 / 手作"></label>
+          <label>进货日期<input id="purchaseDate" type="date"></label>
+          <label class="wide">商品图片<input id="imageInput" type="file" accept="image/*"></label>
+          <label class="wide">备注<textarea id="note" rows="4" placeholder="适合人群、搭配建议、特殊说明"></textarea></label>
+          <div class="form-actions wide">
+            <button class="ghost-btn" type="reset">清空</button>
+            <button class="primary-btn" type="submit">保存到 SKU 货盘</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="view" id="view-sale">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Checkout</p>
+            <h2>销售开单</h2>
+          </div>
+          <p class="muted">一单可添加多个商品，成交后自动扣库存。</p>
+        </div>
+        <div class="panel">
+          <div class="form-grid compact">
+            <label>选择 SKU<select id="saleSkuSelect"></select></label>
+            <label>数量<input id="saleQty" type="number" min="1" step="1" value="1"></label>
+            <label>成交价<input id="saleDealPrice" type="number" min="0" step="0.01" placeholder="按整项成交价填写"></label>
+            <button class="secondary-btn align-end" id="addSaleItemBtn" type="button">添加到本单</button>
+          </div>
+          <div class="table-wrap slim">
+            <table>
+              <thead><tr><th>SKU</th><th>产品名</th><th>数量</th><th>标价</th><th>成交</th><th>优惠</th><th>利润</th><th>操作</th></tr></thead>
+              <tbody id="saleCartRows"></tbody>
+            </table>
+          </div>
+          <div class="sale-summary" id="saleSummary"></div>
+          <div class="form-grid compact">
+            <label>支付方式<select id="paymentMethod"></select></label>
+            <label>销售渠道<select id="salesChannel"></select></label>
+            <label>顾客昵称<input id="saleCustomer" placeholder="可选"></label>
+            <label>备注<input id="saleNote" placeholder="可选"></label>
+          </div>
+          <div class="form-actions">
+            <button class="ghost-btn" id="clearSaleBtn" type="button">清空本单</button>
+            <button class="primary-btn" id="completeSaleBtn" type="button">完成销售</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-sales">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Sales Record</p>
+            <h2>销售记录</h2>
+          </div>
+          <div class="summary-pill" id="salesDailySummary"></div>
+        </div>
+        <div class="filter-bar">
+          <input id="salesDateFilter" type="date">
+          <select id="salesCategoryFilter"></select>
+          <input id="salesSkuSearch" type="search" placeholder="搜索 SKU">
+          <input id="salesCustomerSearch" type="search" placeholder="搜索顾客">
+          <select id="salesChannelFilter"></select>
+        </div>
+        <div class="table-wrap panel flat">
+          <table>
+            <thead><tr><th>时间</th><th>订单号</th><th>SKU</th><th>产品名</th><th>品类</th><th>数量</th><th>标价</th><th>成交价</th><th>优惠</th><th>成本</th><th>利润</th><th>渠道</th><th>顾客</th><th>操作</th></tr></thead>
+            <tbody id="salesRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="view" id="view-inventory">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Inventory</p>
+            <h2>库存管理</h2>
+          </div>
+          <p class="muted">可手动调整库存，也可以记录补货数量和成本。</p>
+        </div>
+        <div class="filter-bar">
+          <input id="inventorySearch" type="search" placeholder="搜索 SKU / 产品名">
+          <select id="inventoryCategoryFilter"></select>
+          <select id="inventoryStatusFilter"></select>
+        </div>
+        <div class="table-wrap panel flat">
+          <table>
+            <thead><tr><th>SKU</th><th>SKU分类</th><th>产品名</th><th>品类</th><th>颜色</th><th>尺码</th><th>成本</th><th>标价</th><th>初始库存</th><th>已售</th><th>当前库存</th><th>库存状态</th><th>补货</th><th>操作</th></tr></thead>
+            <tbody id="inventoryRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="view" id="view-customers">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Customers</p>
+            <h2>顾客记录</h2>
+          </div>
+        </div>
+        <form class="panel form-grid" id="customerForm">
+          <label>顾客昵称<input id="customerName" required placeholder="例如：小月"></label>
+          <label>联系方式<input id="phoneOrWechat" placeholder="微信 / 电话，可选"></label>
+          <label>偏好风格<input id="preferenceStyle" placeholder="温柔 / 清冷 / 轻奢"></label>
+          <label>穿戴甲尺码<input id="nailSize" placeholder="XS/S/M/L"></label>
+          <label>手围<input id="wristSize" placeholder="例如：15cm"></label>
+          <label>戒指圈口<input id="ringSize" placeholder="例如：12号"></label>
+          <label class="wide">备注<textarea id="customerNote" rows="3"></textarea></label>
+          <div class="form-actions wide"><button class="primary-btn" type="submit">保存顾客</button></div>
+        </form>
+        <div class="filter-bar">
+          <input id="customerSearch" type="search" placeholder="搜索顾客 / 联系方式 / 风格">
+        </div>
+        <div id="customerCards" class="card-grid"></div>
+      </section>
+
+      <section class="view" id="view-review">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Restock Review</p>
+            <h2>补货与复盘</h2>
+          </div>
+          <p class="muted">根据销售、库存和利润自动生成轻量建议。</p>
+        </div>
+        <div class="review-grid" id="reviewContent"></div>
+      </section>
+
+      <section class="view" id="view-crystal">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Crystal Energy Styling</p>
+            <h2>生日水晶手链推荐 & 能量分析</h2>
+          </div>
+          <p class="muted">结合中国传统文化、五行、易经，为顾客生成专属水晶能量建议。</p>
+        </div>
+        <div class="crystal-layout">
+          <div class="crystal-left">
+            <form class="panel crystal-form" id="crystalForm">
+              <div class="panel-title">
+                <span class="line-icon">✧</span>
+                <div>
+                  <h3>顾客生日输入</h3>
+                  <p>没有出生时间也可以生成简化分析。</p>
+                </div>
+              </div>
+              <label>顾客姓名<input id="crystalCustomerName" placeholder="可选"></label>
+              <label>性别<select id="crystalGender"><option value="">可选</option><option>女</option><option>男</option><option>其他 / 不便透露</option></select></label>
+              <label>公历生日<input id="crystalBirthday" type="date" required></label>
+              <label>出生时间<input id="crystalBirthTime" type="time"></label>
+              <label>出生地<input id="crystalBirthPlace" placeholder="可选"></label>
+              <button class="primary-btn wide-btn" type="submit">开始分析</button>
+            </form>
+
+            <article class="panel analysis-panel" id="analysisPanel">
+              <div class="empty-state">
+                <h3>等待生成分析</h3>
+                <p>输入生日后，这里会显示生肖、季节倾向、五行能量和温和的佩戴建议。</p>
+              </div>
+            </article>
+          </div>
+          <div class="crystal-right">
+            <article class="panel">
+              <div class="panel-title">
+                <span class="line-icon">◇</span>
+                <div>
+                  <h3>幸运色推荐</h3>
+                  <p>点击颜色按钮，可筛选对应颜色的推荐水晶。</p>
+                </div>
+              </div>
+              <div class="color-dots" id="luckyColorDots"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <span class="line-icon">☾</span>
+                <div>
+                  <h3>推荐水晶手链方案</h3>
+                  <p>适合用于定制沟通、陈列搭配和加入货盘。</p>
+                </div>
+              </div>
+              <div id="crystalRecommendations" class="recommendation-list">
+                <div class="empty-state compact">完成分析后生成 3 款推荐方案。</div>
+              </div>
+            </article>
+            <div class="crystal-actions">
+              <button class="secondary-btn" id="saveAnalysisBtn" type="button" disabled>保存到顾客记录</button>
+              <button class="primary-btn" id="generateReportBtn" type="button" disabled>生成顾客报告</button>
+              <button class="ghost-btn" id="printReportBtn" type="button" disabled>打印报告</button>
+            </div>
+          </div>
+        </div>
+        <section class="report-card" id="crystalReport" aria-live="polite"></section>
+        <p class="disclaimer">本分析基于中国传统文化、五行与象征意义进行整理，仅作为水晶搭配与审美参考，不作为专业命理、医疗或投资建议。</p>
+      </section>
+
+      <section class="view" id="view-backup">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Backup</p>
+            <h2>数据备份 / 导入导出</h2>
+          </div>
+        </div>
+        <div class="split-grid">
+          <article class="panel">
+            <h3>导出数据</h3>
+            <p class="muted">导出 JSON 文件，包含商品、销售、顾客、补货和生日水晶分析记录。</p>
+            <button class="primary-btn" id="exportBtn" type="button">一键导出 JSON</button>
+          </article>
+          <article class="panel">
+            <h3>导入数据</h3>
+            <p class="muted">导入会覆盖当前数据，请确认已备份。</p>
+            <input id="importFile" type="file" accept="application/json">
+            <button class="secondary-btn" id="importBtn" type="button">导入并恢复</button>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+const DB_NAME = "lunalab-local-db";
+const DB_VERSION = 1;
+
+const categories = ["穿戴甲", "水晶", "饰品", "其他"];
+const statuses = ["在售", "售罄", "下架", "待补货"];
+const paymentMethods = ["微信", "支付宝", "现金", "其他"];
+const salesChannels = ["店内", "小红书", "抖音", "朋友圈", "熟人介绍", "其他"];
+const skuTypes = [
+  { code: "SH", label: "A 穿戴甲 / 手绘（SH）", category: "穿戴甲" },
+  { code: "TZ", label: "A 穿戴甲 / 钻（TZ）", category: "穿戴甲" },
+  { code: "JY", label: "A 穿戴甲 / 简约（JY）", category: "穿戴甲" },
+  { code: "SC", label: "B 水晶 / 素串（SC）", category: "水晶" },
+  { code: "SJ", label: "B 水晶 / 设计（SJ）", category: "水晶" },
+  { code: "ES", label: "C 饰品 / 耳饰（ES）", category: "饰品" },
+  { code: "JZ", label: "C 饰品 / 戒指（JZ）", category: "饰品" },
+  { code: "XL", label: "C 饰品 / 项链（XL）", category: "饰品" },
+  { code: "OT", label: "其他（OT）", category: "其他" }
+];
+const zodiacAnimals = ["鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪"];
+const elementOrder = ["金", "木", "水", "火", "土"];
+const elementColors = {
+  "金": ["白色", "金色", "银色"],
+  "木": ["绿色", "青色"],
+  "水": ["蓝色", "黑色", "透明色"],
+  "火": ["红色", "粉色", "紫色"],
+  "土": ["黄色", "咖色", "米色", "茶色"]
+};
+const elementCrystals = {
+  "金": ["白水晶", "月光石", "砗磲", "白幽灵", "金发晶"],
+  "木": ["绿幽灵", "东陵玉", "橄榄石", "绿草莓晶", "孔雀石"],
+  "水": ["海蓝宝", "黑曜石", "蓝纹石", "青金石", "蓝月光", "黑发晶"],
+  "火": ["红玛瑙", "石榴石", "粉晶", "紫水晶", "红纹石"],
+  "土": ["黄水晶", "茶晶", "虎眼石", "黄玉", "金沙石"]
+};
+const colorPalette = {
+  "白色": "#fffdf6",
+  "金色": "#dcc27e",
+  "蓝色": "#a9c7dd",
+  "绿色": "#a9c8a6",
+  "粉色": "#eac4c6",
+  "紫色": "#cdb8df",
+  "黑色": "#4b4745",
+  "咖色": "#a6866d",
+  "米色": "#eadbc7",
+  "银色": "#d8d9d6",
+  "透明色": "#edf7f8",
+  "青色": "#9dc9be",
+  "红色": "#d99c99",
+  "黄色": "#ead28d",
+  "茶色": "#b19277"
+};
+
+const state = {
+  db: null,
+  storageMode: "indexedDB",
+  products: [],
+  sales: [],
+  customers: [],
+  restocks: [],
+  crystalAnalyses: [],
+  saleCart: [],
+  currentAnalysis: null,
+  activeColor: ""
+};
+
+const $ = (id) => document.getElementById(id);
+const money = (value) => `¥${Number(value || 0).toFixed(2)}`;
+const plainMoney = (value) => Number(value || 0).toFixed(2);
+const pad = (num) => String(num).padStart(2, "0");
+const nowText = () => formatDateTime(new Date());
+const todayKey = () => new Date().toISOString().slice(0, 10);
+const monthKey = () => new Date().toISOString().slice(0, 7);
+
+function formatDateTime(value) {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function parseNum(value) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function toast(message) {
+  const el = $("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) {
+      reject(new Error("IndexedDB is not available"));
+      return;
+    }
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains("products")) db.createObjectStore("products", { keyPath: "skuId" });
+      if (!db.objectStoreNames.contains("sales")) db.createObjectStore("sales", { keyPath: "saleId" });
+      if (!db.objectStoreNames.contains("customers")) db.createObjectStore("customers", { keyPath: "customerId" });
+      if (!db.objectStoreNames.contains("restocks")) db.createObjectStore("restocks", { keyPath: "restockId" });
+      if (!db.objectStoreNames.contains("crystalAnalyses")) db.createObjectStore("crystalAnalyses", { keyPath: "analysisId" });
+      if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta", { keyPath: "key" });
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function tx(store, mode = "readonly") {
+  return state.db.transaction(store, mode).objectStore(store);
+}
+
+function localStoreKey(store) {
+  return `${DB_NAME}:${store}`;
+}
+
+function getPrimaryKey(store, item) {
+  return {
+    products: "skuId",
+    sales: "saleId",
+    customers: "customerId",
+    restocks: "restockId",
+    crystalAnalyses: "analysisId",
+    meta: "key"
+  }[store] || "id";
+}
+
+function readLocalStore(store) {
+  try {
+    return JSON.parse(localStorage.getItem(localStoreKey(store)) || "[]");
+  } catch (error) {
+    console.warn("Local storage read failed", error);
+    return [];
+  }
+}
+
+function writeLocalStore(store, items) {
+  localStorage.setItem(localStoreKey(store), JSON.stringify(items));
+}
+
+function getAll(store) {
+  if (state.storageMode === "localStorage") {
+    return Promise.resolve(readLocalStore(store));
+  }
+  return new Promise((resolve, reject) => {
+    const request = tx(store).getAll();
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function put(store, item) {
+  if (state.storageMode === "localStorage") {
+    const key = getPrimaryKey(store, item);
+    const items = readLocalStore(store);
+    const index = items.findIndex((row) => row[key] === item[key]);
+    if (index >= 0) items[index] = item;
+    else items.push(item);
+    writeLocalStore(store, items);
+    return Promise.resolve(item);
+  }
+  return new Promise((resolve, reject) => {
+    const request = tx(store, "readwrite").put(item);
+    request.onsuccess = () => resolve(item);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function remove(store, key) {
+  if (state.storageMode === "localStorage") {
+    const primaryKey = getPrimaryKey(store, {});
+    const items = readLocalStore(store).filter((row) => row[primaryKey] !== key);
+    writeLocalStore(store, items);
+    return Promise.resolve();
+  }
+  return new Promise((resolve, reject) => {
+    const request = tx(store, "readwrite").delete(key);
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function clearStore(store) {
+  if (state.storageMode === "localStorage") {
+    writeLocalStore(store, []);
+    return Promise.resolve();
+  }
+  return new Promise((resolve, reject) => {
+    const request = tx(store, "readwrite").clear();
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function loadAll() {
+  [state.products, state.sales, state.customers, state.restocks, state.crystalAnalyses] = await Promise.all([
+    getAll("products"),
+    getAll("sales"),
+    getAll("customers"),
+    getAll("restocks"),
+    getAll("crystalAnalyses")
+  ]);
+  syncCustomerStats();
+  renderAll();
+}
+
+function fillSelect(select, values, options = {}) {
+  select.innerHTML = "";
+  if (options.allLabel) {
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = options.allLabel;
+    select.appendChild(opt);
+  }
+  values.forEach((value) => {
+    const opt = document.createElement("option");
+    opt.value = value;
+    opt.textContent = value;
+    select.appendChild(opt);
+  });
+}
+
+function fillSkuTypeSelect() {
+  const select = $("skuType");
+  select.innerHTML = skuTypes.map((type) => `<option value="${type.code}">${type.label}</option>`).join("");
+}
+
+function getSkuType(code) {
+  return skuTypes.find((type) => type.code === code) || skuTypes[skuTypes.length - 1];
+}
+
+function getSkuTypeLabel(code) {
+  return getSkuType(code).label;
+}
+
+function syncCategoryWithSkuType() {
+  const type = getSkuType($("skuType").value);
+  $("category").value = type.category;
+}
+
+function setupSelects() {
+  fillSkuTypeSelect();
+  fillSelect($("category"), categories);
+  fillSelect($("status"), statuses);
+  fillSelect($("paymentMethod"), paymentMethods);
+  fillSelect($("salesChannel"), salesChannels);
+  fillSelect($("skuCategoryFilter"), categories, { allLabel: "全部品类" });
+  fillSelect($("skuStatusFilter"), statuses, { allLabel: "全部状态" });
+  fillSelect($("salesCategoryFilter"), categories, { allLabel: "全部品类" });
+  fillSelect($("salesChannelFilter"), salesChannels, { allLabel: "全部渠道" });
+  fillSelect($("inventoryCategoryFilter"), categories, { allLabel: "全部品类" });
+  fillSelect($("inventoryStatusFilter"), ["售罄", "低库存", "正常", "下架", "待补货"], { allLabel: "全部状态" });
+}
+
+async function generateSku(skuTypeCode) {
+  const prefix = getSkuType(skuTypeCode).code;
+  const existingMax = state.products
+    .filter((item) => item.skuId && item.skuId.startsWith(`${prefix}-`))
+    .reduce((max, item) => {
+      const match = item.skuId.match(new RegExp(`^${prefix}-(\\d+)$`));
+      return Math.max(max, match ? parseInt(match[1], 10) || 0 : 0);
+    }, 0);
+  const next = existingMax + 1;
+  return `${prefix}-${String(next).padStart(3, "0")}`;
+}
+
+function getInventoryStatus(product) {
+  if (product.status === "下架") return "下架";
+  if (product.stockQty <= 0) return "售罄";
+  if (product.stockQty <= 1) return "低库存";
+  if (product.status === "待补货") return "待补货";
+  return "正常";
+}
+
+function productStatusFromStock(product) {
+  if (product.status === "下架") return "下架";
+  if (product.stockQty <= 0) return "售罄";
+  if (product.stockQty <= 1) return "待补货";
+  return "在售";
+}
+
+function imageToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve("");
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+function jump(view) {
+  document.querySelectorAll(".view").forEach((item) => item.classList.toggle("active", item.id === `view-${view}`));
+  document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.view === view));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (view === "sale") renderSaleSkuSelect();
+}
+
+function setupNav() {
+  $("navList").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-view]");
+    if (button) jump(button.dataset.view);
+  });
+  document.body.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-jump]");
+    if (button) jump(button.dataset.jump);
+  });
+}
+
+async function handleProductSubmit(event) {
+  event.preventDefault();
+  const skuType = $("skuType").value;
+  const category = $("category").value;
+  const initialStock = parseNum($("initialStock").value);
+  const image = await imageToDataUrl($("imageInput").files[0]);
+  const customSku = $("customSkuId").value.trim().toUpperCase();
+  const skuId = customSku || await generateSku(skuType);
+  if (state.products.some((item) => item.skuId === skuId)) {
+    toast("这个 SKU 编号已存在，请换一个编号");
+    return;
+  }
+  const product = {
+    skuId,
+    skuType,
+    skuTypeLabel: getSkuTypeLabel(skuType),
+    productName: $("productName").value.trim(),
+    category,
+    style: $("style").value.trim(),
+    color: $("color").value.trim(),
+    size: $("size").value.trim(),
+    length: $("length").value.trim(),
+    material: $("material").value.trim(),
+    costPrice: parseNum($("costPrice").value),
+    tagPrice: parseNum($("tagPrice").value),
+    stockQty: initialStock,
+    initialStock,
+    soldQty: 0,
+    status: $("status").value || "在售",
+    supplier: $("supplier").value.trim(),
+    purchaseDate: $("purchaseDate").value,
+    note: $("note").value.trim(),
+    image,
+    createdAt: nowText()
+  };
+  product.status = productStatusFromStock(product);
+  await put("products", product);
+  $("productForm").reset();
+  syncCategoryWithSkuType();
+  $("initialStock").value = 1;
+  $("status").value = "在售";
+  await loadAll();
+  toast(`已加入货盘：${product.skuId}`);
+  jump("sku");
+}
+
+function prefillProductFromRecommendation(rec) {
+  $("skuType").value = "SJ";
+  $("productName").value = rec.name;
+  $("category").value = "水晶";
+  $("style").value = "生日定制 / 五行定制";
+  $("color").value = rec.colors.join("、");
+  $("material").value = rec.crystals.join("、");
+  $("note").value = `五行参考：${rec.element}。关键词：${rec.keywords.join("、")}。适合状态：${rec.suitable}。推荐理由：${rec.reason} 搭配建议：${rec.matching}`;
+  $("initialStock").value = 1;
+  $("status").value = "在售";
+  jump("newProduct");
+  toast("已预填到新增商品，请补充价格和库存");
+}
+
+function renderAll() {
+  renderDashboard();
+  renderSkuTable();
+  renderSaleSkuSelect();
+  renderSaleCart();
+  renderSalesTable();
+  renderInventory();
+  renderCustomers();
+  renderReview();
+}
+
+function getSaleItems() {
+  return state.sales.flatMap((sale) => sale.items.map((item) => ({ ...item, sale })));
+}
+
+function renderDashboard() {
+  const items = getSaleItems();
+  const today = todayKey();
+  const month = monthKey();
+  const todayItems = items.filter(({ sale }) => sale.saleTime.startsWith(today));
+  const monthItems = items.filter(({ sale }) => sale.saleTime.startsWith(month));
+  const saleCount = state.sales.length;
+  const revenue = items.reduce((sum, item) => sum + item.dealPrice, 0);
+  const profit = items.reduce((sum, item) => sum + item.profit, 0);
+  const currentStock = state.products.reduce((sum, item) => sum + item.stockQty, 0);
+  const soldQty = state.products.reduce((sum, item) => sum + item.soldQty, 0);
+  const stockCost = state.products.reduce((sum, item) => sum + item.costPrice * item.stockQty, 0);
+  const stockTag = state.products.reduce((sum, item) => sum + item.tagPrice * item.stockQty, 0);
+  const metrics = [
+    ["今日销售额", money(todayItems.reduce((s, i) => s + i.dealPrice, 0))],
+    ["今日利润", money(todayItems.reduce((s, i) => s + i.profit, 0))],
+    ["今日订单数", new Set(todayItems.map((i) => i.sale.saleId)).size],
+    ["本月销售额", money(monthItems.reduce((s, i) => s + i.dealPrice, 0))],
+    ["本月利润", money(monthItems.reduce((s, i) => s + i.profit, 0))],
+    ["累计销售额", money(revenue)],
+    ["累计利润", money(profit)],
+    ["累计订单数", saleCount],
+    ["客单价", money(saleCount ? revenue / saleCount : 0)],
+    ["库存总成本", money(stockCost)],
+    ["库存总标价", money(stockTag)],
+    ["已售商品数量", soldQty],
+    ["当前库存数量", currentStock],
+    ["售罄款数量", state.products.filter((p) => p.stockQty <= 0).length],
+    ["低库存款数量", state.products.filter((p) => p.stockQty > 0 && p.stockQty <= 1).length]
+  ];
+  $("dashboardMetrics").innerHTML = metrics.map(([label, value]) => `<div class="metric-card"><small>${label}</small><strong>${value}</strong></div>`).join("");
+  renderCategoryShare(items);
+  renderHotSku(items);
+  renderSlowAndRestock(items);
+}
+
+function renderCategoryShare(items) {
+  const totals = Object.fromEntries(categories.map((cat) => [cat, 0]));
+  items.forEach((item) => { totals[item.category] = (totals[item.category] || 0) + item.dealPrice; });
+  const max = Math.max(...Object.values(totals), 1);
+  $("categoryShare").innerHTML = categories.map((cat) => {
+    const value = totals[cat] || 0;
+    return `<div class="share-row"><span>${cat}</span><div class="share-track"><div class="share-bar" style="width:${(value / max) * 100}%"></div></div><strong>${money(value)}</strong></div>`;
+  }).join("");
+}
+
+function renderHotSku(items) {
+  const map = new Map();
+  items.forEach((item) => {
+    const row = map.get(item.skuId) || { skuId: item.skuId, productName: item.productName, soldQty: 0, revenue: 0, profit: 0 };
+    row.soldQty += item.quantity;
+    row.revenue += item.dealPrice;
+    row.profit += item.profit;
+    map.set(item.skuId, row);
+  });
+  const rows = [...map.values()].sort((a, b) => b.soldQty - a.soldQty).slice(0, 10);
+  $("hotSkuRows").innerHTML = rows.length ? rows.map((row) => `<tr><td>${row.skuId}</td><td>${row.productName}</td><td>${row.soldQty}</td><td>${money(row.revenue)}</td><td>${money(row.profit)}</td></tr>`).join("") : emptyRow(5, "暂无销售记录");
+}
+
+function renderSlowAndRestock(items) {
+  const lastSaleMap = new Map();
+  items.forEach((item) => {
+    const prev = lastSaleMap.get(item.skuId);
+    if (!prev || item.sale.saleTime > prev) lastSaleMap.set(item.skuId, item.sale.saleTime);
+  });
+  const boundary = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  const slow = state.products.filter((p) => p.stockQty > 0 && (!lastSaleMap.has(p.skuId) || new Date(lastSaleMap.get(p.skuId).replace(" ", "T")).getTime() < boundary));
+  const restock = state.products.filter((p) => p.stockQty <= 1);
+  $("slowList").innerHTML = slow.length ? slow.slice(0, 8).map((p) => softItem(`${p.skuId} · ${p.productName}`, `库存 ${p.stockQty}，可考虑打折或搭配销售。`)).join("") : softItem("暂无滞销提醒", "保持轻盈流转。");
+  $("restockList").innerHTML = restock.length ? restock.slice(0, 8).map((p) => softItem(`${p.skuId} · ${p.productName}`, `当前库存 ${p.stockQty}，建议补货或暂停推广。`)).join("") : softItem("暂无低库存提醒", "库存状态稳定。");
+}
+
+function softItem(title, text) {
+  return `<div class="soft-item"><strong>${title}</strong><p class="muted">${text}</p></div>`;
+}
+
+function renderSkuTable() {
+  const keyword = $("skuSearch").value.trim().toLowerCase();
+  const cat = $("skuCategoryFilter").value;
+  const status = $("skuStatusFilter").value;
+  const rows = state.products.filter((p) => {
+    const text = `${p.skuId} ${p.skuType || ""} ${p.skuTypeLabel || ""} ${p.productName} ${p.style}`.toLowerCase();
+    return (!keyword || text.includes(keyword)) && (!cat || p.category === cat) && (!status || p.status === status);
+  });
+  $("skuRows").innerHTML = rows.length ? rows.map((p) => `
+    <tr>
+      <td>${p.image ? `<img class="thumb" src="${p.image}" alt="">` : `<div class="thumb"></div>`}</td>
+      <td>${p.skuId}</td><td>${p.skuTypeLabel || getSkuTypeLabel(p.skuType || "OT")}</td><td>${p.productName}</td><td>${p.category}</td><td>${p.style || "-"}</td><td>${p.color || "-"}</td><td>${p.size || "-"}</td><td>${p.material || "-"}</td>
+      <td>${money(p.costPrice)}</td><td>${money(p.tagPrice)}</td><td>${p.stockQty}</td><td><span class="tag">${p.status}</span></td><td>${p.note || "-"}</td>
+    </tr>`).join("") : emptyRow(14, "暂无商品");
+}
+
+function renderSaleSkuSelect() {
+  const select = $("saleSkuSelect");
+  select.innerHTML = "";
+  const available = state.products.filter((p) => p.stockQty > 0 && p.status !== "下架");
+  if (!available.length) {
+    select.innerHTML = `<option value="">暂无可售商品</option>`;
+    return;
+  }
+  available.forEach((p) => {
+    const opt = document.createElement("option");
+    opt.value = p.skuId;
+    opt.textContent = `${p.skuId} · ${p.productName} · 库存 ${p.stockQty}`;
+    select.appendChild(opt);
+  });
+  updateSaleDefaultPrice();
+}
+
+function updateSaleDefaultPrice() {
+  const product = state.products.find((p) => p.skuId === $("saleSkuSelect").value);
+  if (product) $("saleDealPrice").value = plainMoney(product.tagPrice * parseNum($("saleQty").value || 1));
+}
+
+function addSaleItem() {
+  const product = state.products.find((p) => p.skuId === $("saleSkuSelect").value);
+  if (!product) return toast("请先新增可售商品");
+  const quantity = Math.max(1, parseInt($("saleQty").value, 10) || 1);
+  const already = state.saleCart.filter((item) => item.skuId === product.skuId).reduce((sum, item) => sum + item.quantity, 0);
+  if (quantity + already > product.stockQty) return toast("库存不足，无法添加");
+  const tagTotal = product.tagPrice * quantity;
+  const dealPrice = parseNum($("saleDealPrice").value || tagTotal);
+  const costTotal = product.costPrice * quantity;
+  state.saleCart.push({
+    skuId: product.skuId,
+    productName: product.productName,
+    category: product.category,
+    quantity,
+    tagPrice: product.tagPrice,
+    dealPrice,
+    discountAmount: tagTotal - dealPrice,
+    costPrice: product.costPrice,
+    profit: dealPrice - costTotal
+  });
+  renderSaleCart();
+}
+
+function renderSaleCart() {
+  $("saleCartRows").innerHTML = state.saleCart.length ? state.saleCart.map((item, index) => `
+    <tr><td>${item.skuId}</td><td>${item.productName}</td><td>${item.quantity}</td><td>${money(item.tagPrice)}</td><td>${money(item.dealPrice)}</td><td>${money(item.discountAmount)}</td><td>${money(item.profit)}</td><td><button class="danger-btn" data-remove-cart="${index}" type="button">删除</button></td></tr>
+  `).join("") : emptyRow(8, "本单还没有商品");
+  const revenue = state.saleCart.reduce((sum, item) => sum + item.dealPrice, 0);
+  const profit = state.saleCart.reduce((sum, item) => sum + item.profit, 0);
+  const discount = state.saleCart.reduce((sum, item) => sum + item.discountAmount, 0);
+  $("saleSummary").innerHTML = `<span>销售额 ${money(revenue)}</span><span>利润 ${money(profit)}</span><span>优惠 ${money(discount)}</span>`;
+}
+
+async function completeSale() {
+  if (!state.saleCart.length) return toast("请先添加商品");
+  const sale = {
+    saleId: `SO-${Date.now()}`,
+    saleTime: nowText(),
+    items: state.saleCart.map((item) => ({ ...item })),
+    paymentMethod: $("paymentMethod").value,
+    salesChannel: $("salesChannel").value,
+    customerName: $("saleCustomer").value.trim(),
+    note: $("saleNote").value.trim()
+  };
+  for (const item of sale.items) {
+    const product = state.products.find((p) => p.skuId === item.skuId);
+    if (!product || product.stockQty < item.quantity) return toast(`${item.productName} 库存不足`);
+  }
+  for (const item of sale.items) {
+    const product = state.products.find((p) => p.skuId === item.skuId);
+    product.stockQty -= item.quantity;
+    product.soldQty += item.quantity;
+    product.status = productStatusFromStock(product);
+    await put("products", product);
+  }
+  await put("sales", sale);
+  if (sale.customerName) await upsertCustomerFromSale(sale);
+  state.saleCart = [];
+  $("saleNote").value = "";
+  $("saleCustomer").value = "";
+  await loadAll();
+  const low = sale.items.map((i) => state.products.find((p) => p.skuId === i.skuId)).filter((p) => p && p.stockQty <= 1);
+  toast(low.length ? "销售完成，部分商品库存偏低" : "销售完成");
+}
+
+async function upsertCustomerFromSale(sale) {
+  const total = sale.items.reduce((sum, item) => sum + item.dealPrice, 0);
+  const existing = state.customers.find((c) => c.customerName === sale.customerName);
+  const customer = existing || {
+    customerId: `CU-${Date.now()}`,
+    customerName: sale.customerName,
+    phoneOrWechat: "",
+    preferenceStyle: "",
+    nailSize: "",
+    wristSize: "",
+    ringSize: "",
+    note: "",
+    createdAt: nowText()
+  };
+  customer.totalSpent = parseNum(customer.totalSpent) + total;
+  customer.orderCount = parseNum(customer.orderCount) + 1;
+  customer.lastPurchaseDate = sale.saleTime;
+  await put("customers", customer);
+}
+
+function renderSalesTable() {
+  const date = $("salesDateFilter").value;
+  const cat = $("salesCategoryFilter").value;
+  const sku = $("salesSkuSearch").value.trim().toLowerCase();
+  const customer = $("salesCustomerSearch").value.trim().toLowerCase();
+  const channel = $("salesChannelFilter").value;
+  const rows = getSaleItems().filter(({ sale, ...item }) => {
+    return (!date || sale.saleTime.startsWith(date)) &&
+      (!cat || item.category === cat) &&
+      (!sku || item.skuId.toLowerCase().includes(sku)) &&
+      (!customer || (sale.customerName || "").toLowerCase().includes(customer)) &&
+      (!channel || sale.salesChannel === channel);
+  });
+  const revenue = rows.reduce((sum, item) => sum + item.dealPrice, 0);
+  const profit = rows.reduce((sum, item) => sum + item.profit, 0);
+  $("salesDailySummary").textContent = `销售额 ${money(revenue)} · 利润 ${money(profit)}`;
+  $("salesRows").innerHTML = rows.length ? rows.map(({ sale, ...item }) => `
+    <tr>
+      <td>${sale.saleTime}</td><td>${sale.saleId}</td><td>${item.skuId}</td><td>${item.productName}</td><td>${item.category}</td><td>${item.quantity}</td>
+      <td>${money(item.tagPrice)}</td><td>${money(item.dealPrice)}</td><td>${money(item.discountAmount)}</td><td>${money(item.costPrice * item.quantity)}</td><td>${money(item.profit)}</td>
+      <td>${sale.salesChannel}</td><td>${sale.customerName || "-"}</td><td><button class="danger-btn" data-delete-sale="${sale.saleId}" type="button">删除订单</button></td>
+    </tr>
+  `).join("") : emptyRow(14, "暂无销售记录");
+}
+
+async function deleteSale(saleId) {
+  if (!confirm("确定删除这笔订单吗？删除后库存会自动恢复。")) return;
+  const sale = state.sales.find((item) => item.saleId === saleId);
+  if (!sale) return;
+  for (const item of sale.items) {
+    const product = state.products.find((p) => p.skuId === item.skuId);
+    if (product) {
+      product.stockQty += item.quantity;
+      product.soldQty = Math.max(0, product.soldQty - item.quantity);
+      product.status = productStatusFromStock(product);
+      await put("products", product);
+    }
+  }
+  await remove("sales", saleId);
+  await loadAll();
+  toast("订单已删除，库存已恢复");
+}
+
+function renderInventory() {
+  const keyword = $("inventorySearch").value.trim().toLowerCase();
+  const cat = $("inventoryCategoryFilter").value;
+  const status = $("inventoryStatusFilter").value;
+  const rows = state.products.filter((p) => {
+    const invStatus = getInventoryStatus(p);
+    const text = `${p.skuId} ${p.skuType || ""} ${p.skuTypeLabel || ""} ${p.productName}`.toLowerCase();
+    return (!keyword || text.includes(keyword)) && (!cat || p.category === cat) && (!status || invStatus === status);
+  });
+  $("inventoryRows").innerHTML = rows.length ? rows.map((p) => `
+    <tr>
+      <td>${p.skuId}</td><td>${p.skuTypeLabel || getSkuTypeLabel(p.skuType || "OT")}</td><td>${p.productName}</td><td>${p.category}</td><td>${p.color || "-"}</td><td>${p.size || "-"}</td>
+      <td>${money(p.costPrice)}</td><td>${money(p.tagPrice)}</td><td>${p.initialStock}</td><td>${p.soldQty}</td><td><input type="number" min="0" step="1" value="${p.stockQty}" data-stock="${p.skuId}"></td>
+      <td><span class="tag">${getInventoryStatus(p)}</span></td><td><input type="number" min="0" step="1" placeholder="补货数" data-restock="${p.skuId}"><input type="number" min="0" step="0.01" placeholder="补货成本" data-restock-cost="${p.skuId}"></td>
+      <td><button class="secondary-btn" data-save-stock="${p.skuId}" type="button">保存</button></td>
+    </tr>
+  `).join("") : emptyRow(14, "暂无库存");
+}
+
+async function saveStock(skuId) {
+  const product = state.products.find((p) => p.skuId === skuId);
+  if (!product) return;
+  const stockInput = document.querySelector(`[data-stock="${skuId}"]`);
+  const restockInput = document.querySelector(`[data-restock="${skuId}"]`);
+  const costInput = document.querySelector(`[data-restock-cost="${skuId}"]`);
+  const oldStock = product.stockQty;
+  const newStock = Math.max(0, parseInt(stockInput.value, 10) || 0);
+  const restockQty = Math.max(0, parseInt(restockInput.value, 10) || 0);
+  product.stockQty = newStock + restockQty;
+  product.initialStock += restockQty;
+  product.status = productStatusFromStock(product);
+  await put("products", product);
+  if (restockQty || product.stockQty !== oldStock) {
+    await put("restocks", {
+      restockId: `RS-${Date.now()}`,
+      skuId,
+      productName: product.productName,
+      quantity: restockQty,
+      cost: parseNum(costInput.value),
+      stockBefore: oldStock,
+      stockAfter: product.stockQty,
+      createdAt: nowText()
+    });
+  }
+  await loadAll();
+  toast("库存已更新");
+}
+
+async function handleCustomerSubmit(event) {
+  event.preventDefault();
+  const name = $("customerName").value.trim();
+  const existing = state.customers.find((c) => c.customerName === name);
+  const customer = {
+    ...(existing || {}),
+    customerId: existing?.customerId || `CU-${Date.now()}`,
+    customerName: name,
+    phoneOrWechat: $("phoneOrWechat").value.trim(),
+    preferenceStyle: $("preferenceStyle").value.trim(),
+    nailSize: $("nailSize").value.trim(),
+    wristSize: $("wristSize").value.trim(),
+    ringSize: $("ringSize").value.trim(),
+    note: $("customerNote").value.trim(),
+    createdAt: existing?.createdAt || nowText()
+  };
+  await put("customers", customer);
+  $("customerForm").reset();
+  await loadAll();
+  toast("顾客已保存");
+}
+
+function syncCustomerStats() {
+  state.customers = state.customers.map((customer) => {
+    const related = state.sales.filter((sale) => sale.customerName && sale.customerName === customer.customerName);
+    const totalSpent = related.reduce((sum, sale) => sum + sale.items.reduce((s, item) => s + item.dealPrice, 0), 0);
+    const lastPurchaseDate = related.map((sale) => sale.saleTime).sort().pop() || customer.lastPurchaseDate || "";
+    return { ...customer, totalSpent, orderCount: related.length, lastPurchaseDate };
+  });
+}
+
+function renderCustomers() {
+  const keyword = $("customerSearch").value.trim().toLowerCase();
+  const customers = state.customers.filter((c) => `${c.customerName} ${c.phoneOrWechat} ${c.preferenceStyle}`.toLowerCase().includes(keyword));
+  $("customerCards").innerHTML = customers.length ? customers.map((c) => {
+    const analyses = state.crystalAnalyses.filter((item) => item.customerName === c.customerName).slice(-3).reverse();
+    const purchases = state.sales.filter((sale) => sale.customerName === c.customerName);
+    return `<article class="customer-card">
+      <h3>${c.customerName} ${c.orderCount > 1 ? `<span class="tag">复购顾客</span>` : ""}</h3>
+      <p class="muted">联系方式：${c.phoneOrWechat || "-"} · 偏好：${c.preferenceStyle || "-"}</p>
+      <p>累计消费 ${money(c.totalSpent)} · 消费次数 ${c.orderCount || 0} · 最近购买 ${c.lastPurchaseDate || "-"}</p>
+      <p class="muted">穿戴甲 ${c.nailSize || "-"} · 手围 ${c.wristSize || "-"} · 圈口 ${c.ringSize || "-"}</p>
+      ${purchases.length ? `<div class="history-box"><strong>购买记录</strong>${purchases.slice(-3).reverse().map((sale) => `<p class="muted">${sale.saleTime} · ${sale.items.map((i) => i.productName).join("、")}</p>`).join("")}</div>` : ""}
+      ${analyses.length ? `<div class="history-box"><strong>水晶推荐历史</strong>${analyses.map((a) => `<p class="muted">${a.analysisTime} · ${a.mainElement}+${a.assistElement} · ${a.recommendedCrystals.join("、")}</p>`).join("")}</div>` : ""}
+    </article>`;
+  }).join("") : `<div class="empty-state">暂无顾客记录</div>`;
+}
+
+function renderReview() {
+  const items = getSaleItems();
+  const bySku = new Map();
+  items.forEach((item) => {
+    const row = bySku.get(item.skuId) || { ...item, revenue: 0, qty: 0, profitTotal: 0 };
+    row.revenue += item.dealPrice;
+    row.qty += item.quantity;
+    row.profitTotal += item.profit;
+    bySku.set(item.skuId, row);
+  });
+  const hot = [...bySku.values()].sort((a, b) => b.qty - a.qty).slice(0, 5);
+  const highProfit = [...bySku.values()].sort((a, b) => b.profitTotal - a.profitTotal).slice(0, 5);
+  const lowProfit = [...bySku.values()].filter((i) => i.profitTotal <= 10).slice(0, 5);
+  const lowStock = state.products.filter((p) => p.stockQty <= 1);
+  const slow = state.products.filter((p) => p.stockQty > 0 && !items.some((i) => i.skuId === p.skuId));
+  const catProfit = rankBy(items, "category", "profit");
+  const channelRevenue = rankBy(items.map((item) => ({ ...item, salesChannel: item.sale.salesChannel })), "salesChannel", "dealPrice");
+  const advice = [
+    hot[0] ? `${hot[0].category}近期销售表现较好，可适当增加相似风格。` : "暂无足够销售数据，先保持小批量试款。",
+    highProfit[0] ? `${highProfit[0].productName}利润表现较好，适合重点陈列或内容展示。` : "高利润款仍需通过销售数据观察。",
+    lowStock.length ? `以下 SKU 库存低于 1，建议补货：${lowStock.map((p) => p.skuId).join("、")}。` : "当前没有明显低库存压力。",
+    slow.length ? "部分商品暂无销售记录，可考虑搭配销售或调整展示位置。" : "货品流转状态较轻盈。"
+  ];
+  const cards = [
+    reviewCard("热卖建议补货款", hot.map((i) => `${i.skuId} ${i.productName} · 已售 ${i.qty}`).join("<br>")),
+    reviewCard("低库存补货款", lowStock.map((p) => `${p.skuId} ${p.productName} · 库存 ${p.stockQty}`).join("<br>")),
+    reviewCard("滞销款", slow.slice(0, 6).map((p) => `${p.skuId} ${p.productName}`).join("<br>")),
+    reviewCard("高利润款", highProfit.map((i) => `${i.productName} · ${money(i.profitTotal)}`).join("<br>")),
+    reviewCard("低利润款", lowProfit.map((i) => `${i.productName} · ${money(i.profitTotal)}`).join("<br>")),
+    reviewCard("各品类利润排名", catProfit.map((i) => `${i.key} · ${money(i.value)}`).join("<br>")),
+    reviewCard("各渠道销售额排名", channelRevenue.map((i) => `${i.key} · ${money(i.value)}`).join("<br>")),
+    reviewCard("复盘建议", advice.join("<br>"))
+  ];
+  $("reviewContent").innerHTML = cards.join("");
+}
+
+function rankBy(items, key, valueKey) {
+  const map = new Map();
+  items.forEach((item) => map.set(item[key] || "其他", (map.get(item[key] || "其他") || 0) + item[valueKey]));
+  return [...map.entries()].map(([k, v]) => ({ key: k, value: v })).sort((a, b) => b.value - a.value);
+}
+
+function reviewCard(title, content) {
+  return `<article class="review-card"><h3>${title}</h3><p class="muted">${content || "暂无数据"}</p></article>`;
+}
+
+function getSeasonRule(month) {
+  if (month >= 3 && month <= 5) return { season: "春季", strong: "木", suggestions: ["金", "水"], avoid: "木", text: "春季木气较明显，适合加入清透、净化或流动感的颜色与水晶来平衡整体气质。" };
+  if (month >= 6 && month <= 8) return { season: "夏季", strong: "火", suggestions: ["水", "金"], avoid: "火", text: "夏季火感较足，可参考水与金的清凉、清透属性，让佩戴更柔和稳定。" };
+  if (month >= 9 && month <= 11) return { season: "秋季", strong: "金", suggestions: ["火", "木"], avoid: "金", text: "秋季金气偏清，可搭配火与木的温度和生长感，让整体能量更有亲和力。" };
+  return { season: "冬季", strong: "水", suggestions: ["土", "火"], avoid: "水", text: "冬季水感较明显，适合补充土与火的稳定、温暖属性，增加踏实感和行动力。" };
+}
+
+function birthdayTailElement(day) {
+  const tail = day % 10;
+  if ([0, 5].includes(tail)) return "土";
+  if ([1, 6].includes(tail)) return "水";
+  if ([2, 7].includes(tail)) return "火";
+  if ([3, 8].includes(tail)) return "木";
+  return "金";
+}
+
+function analyzeCrystal(form) {
+  const birthday = form.birthday;
+  const [year, month, day] = birthday.split("-").map(Number);
+  const seasonRule = getSeasonRule(month);
+  const assistFromDay = birthdayTailElement(day);
+  const mainElement = seasonRule.suggestions[0];
+  const assistElement = assistFromDay === mainElement ? seasonRule.suggestions[1] : assistFromDay;
+  const avoidElement = seasonRule.avoid;
+  const zodiac = zodiacAnimals[(year - 4) % 12];
+  const scores = Object.fromEntries(elementOrder.map((el) => [el, 48]));
+  scores[seasonRule.strong] += 28;
+  scores[assistFromDay] += 12;
+  scores[mainElement] += 14;
+  scores[assistElement] += 8;
+  scores[avoidElement] = Math.min(96, scores[avoidElement]);
+  Object.keys(scores).forEach((key) => { scores[key] = Math.max(22, Math.min(96, scores[key])); });
+  const luckyColors = [...new Set([...elementColors[mainElement], ...elementColors[assistElement]])];
+  const recommendedCrystals = [...new Set([...elementCrystals[mainElement].slice(0, 3), ...elementCrystals[assistElement].slice(0, 2)])];
+  const recommendations = buildRecommendations(mainElement, assistElement, avoidElement);
+  return {
+    ...form,
+    zodiac,
+    season: seasonRule.season,
+    seasonText: seasonRule.text,
+    strongElement: seasonRule.strong,
+    mainElement,
+    assistElement,
+    avoidElement,
+    scores,
+    luckyColors,
+    recommendedCrystals,
+    recommendations,
+    analysisTime: nowText(),
+    advice: `从五行能量角度参考，${form.customerName || "这位顾客"}更适合补充${mainElement}与${assistElement}相关的颜色和水晶。可作为日常佩戴、情绪能量和审美搭配的辅助建议。`
+  };
+}
+
+function buildRecommendations(main, assist, avoid) {
+  const templates = {
+    "金": {
+      name: "白水晶净化手链",
+      crystals: ["白水晶", "月光石", "金发晶"],
+      suitable: "最近容易疲惫、思绪混乱、需要重新整理自己",
+      keywords: ["净化能量", "提升专注", "稳定内心"],
+      reason: "白水晶属金，也带有清透的水感，适合用于净化和提升整体能量。",
+      matching: "可搭配银色配件、米白针织或浅色衬衫，呈现干净高级感。"
+    },
+    "木": {
+      name: "绿幽灵生长手链",
+      crystals: ["绿幽灵", "东陵玉", "橄榄石"],
+      suitable: "想要开启新计划、恢复元气、增加松弛生长感",
+      keywords: ["成长感", "新机会", "温柔行动"],
+      reason: "绿色系水晶偏木属性，适合表达生长、舒展和重新出发的状态。",
+      matching: "适合搭配浅咖、米白、亚麻材质，也适合日常通勤佩戴。"
+    },
+    "水": {
+      name: "海蓝宝平衡手链",
+      crystals: ["海蓝宝", "蓝月光", "黑曜石"],
+      suitable: "压力较大、容易内耗、需要增强表达能力",
+      keywords: ["沟通顺畅", "情绪平稳", "柔和表达"],
+      reason: "海蓝宝偏水属性，适合帮助舒缓情绪，增强流动感。",
+      matching: "可搭配银色、白色、浅蓝色单品，让整体气质更清透。"
+    },
+    "火": {
+      name: "粉晶暖光手链",
+      crystals: ["粉晶", "石榴石", "紫水晶"],
+      suitable: "希望增加亲和力、表达魅力、恢复热情",
+      keywords: ["温柔吸引", "情绪明亮", "自我表达"],
+      reason: "粉晶与紫水晶偏火的柔和面，适合提升温度感和自我照顾的氛围。",
+      matching: "适合搭配灰粉、奶油白、细金配件，温柔但不甜腻。"
+    },
+    "土": {
+      name: "黄水晶招财手链",
+      crystals: ["黄水晶", "茶晶", "虎眼石"],
+      suitable: "想提升事业、人际、财富机会，或需要更多稳定感",
+      keywords: ["财富能量", "行动力", "事业提升"],
+      reason: "黄水晶偏土，也带有招财寓意，适合增强稳定感和现实行动力。",
+      matching: "可搭配浅咖、米色、金色配件，适合工作和重要会面。"
+    }
+  };
+  const chosen = [main, assist, elementOrder.find((el) => ![main, assist, avoid].includes(el)) || "金"];
+  return chosen.map((element) => ({
+    element,
+    colors: elementColors[element].slice(0, 3),
+    ...templates[element]
+  }));
+}
+
+function renderAnalysis() {
+  const a = state.currentAnalysis;
+  if (!a) return;
+  $("analysisPanel").innerHTML = `
+    <div class="analysis-card">
+      <div class="analysis-overview">
+        ${miniStat("生肖", `${a.zodiac}`)}
+        ${miniStat("季节倾向", `${a.season} · ${a.strongElement}偏旺`)}
+        ${miniStat("主推荐五行", a.mainElement)}
+        ${miniStat("辅助五行", a.assistElement)}
+        ${miniStat("不建议过多", a.avoidElement)}
+        ${miniStat("推荐水晶", a.recommendedCrystals.join("、"))}
+      </div>
+      <div class="radar-wrap">
+        ${renderRadar(a.scores)}
+        <div class="element-list">${elementOrder.map((el) => elementChip(el, a.scores[el])).join("")}</div>
+      </div>
+      <p class="muted">${a.seasonText}</p>
+      <p>${a.advice}</p>
+    </div>
+  `;
+  renderLuckyColors();
+  renderRecommendations();
+  $("saveAnalysisBtn").disabled = false;
+  $("generateReportBtn").disabled = false;
+}
+
+function miniStat(label, value) {
+  return `<div class="mini-stat"><small>${label}</small><strong>${value || "-"}</strong></div>`;
+}
+
+function elementStatus(score) {
+  if (score >= 72) return "偏旺";
+  if (score <= 44) return "偏弱";
+  return "平衡";
+}
+
+function elementChip(el, score) {
+  return `<div class="element-chip"><span class="element-dot" style="background:${elementColor(el)}"></span><strong>${el} ${score}</strong><span class="tag">${elementStatus(score)}</span></div>`;
+}
+
+function elementColor(el) {
+  return { "金": "#d8d9d6", "木": "#a9c8a6", "水": "#a9c7dd", "火": "#e4aaa9", "土": "#d5b990" }[el];
+}
+
+function renderRadar(scores) {
+  const cx = 115;
+  const cy = 115;
+  const maxR = 84;
+  const points = elementOrder.map((el, index) => {
+    const angle = -Math.PI / 2 + (index * 2 * Math.PI) / 5;
+    const r = (scores[el] / 100) * maxR;
+    return `${cx + Math.cos(angle) * r},${cy + Math.sin(angle) * r}`;
+  }).join(" ");
+  const grid = [1, 0.75, 0.5, 0.25].map((scale) => {
+    const poly = elementOrder.map((_, index) => {
+      const angle = -Math.PI / 2 + (index * 2 * Math.PI) / 5;
+      const r = maxR * scale;
+      return `${cx + Math.cos(angle) * r},${cy + Math.sin(angle) * r}`;
+    }).join(" ");
+    return `<polygon points="${poly}" fill="none" stroke="#eadfd5" stroke-width="1"/>`;
+  }).join("");
+  const labels = elementOrder.map((el, index) => {
+    const angle = -Math.PI / 2 + (index * 2 * Math.PI) / 5;
+    return `<text x="${cx + Math.cos(angle) * 104}" y="${cy + Math.sin(angle) * 104}" text-anchor="middle" dominant-baseline="middle" fill="#86786f" font-size="13">${el}</text>`;
+  }).join("");
+  return `<svg class="radar" viewBox="0 0 230 230" role="img" aria-label="五行能量雷达图">
+    ${grid}
+    <polygon points="${points}" fill="rgba(216,168,167,0.34)" stroke="#b97878" stroke-width="2"/>
+    ${points.split(" ").map((point) => `<circle cx="${point.split(",")[0]}" cy="${point.split(",")[1]}" r="4" fill="#b97878"/>`).join("")}
+    ${labels}
+  </svg>`;
+}
+
+function renderLuckyColors() {
+  const allColors = ["白色", "金色", "蓝色", "绿色", "粉色", "紫色", "黑色", "咖色", "米色"];
+  $("luckyColorDots").innerHTML = allColors.map((color) => `
+    <button class="color-dot-btn ${state.activeColor === color ? "active" : ""}" data-color-filter="${color}" type="button" style="background:${colorPalette[color]}; color:${color === "黑色" ? "#fff" : "#4d423c"}">${color}</button>
+  `).join("");
+}
+
+function renderCrystalArtwork(rec, index) {
+  const primary = colorPalette[rec.colors[0]] || "#eadbc7";
+  const secondary = colorPalette[rec.colors[1]] || "#eac4c6";
+  const accent = colorPalette[rec.colors[2]] || "#dcc27e";
+  const beadOffset = index * 7;
+  return `<div class="crystal-art">
+    <svg viewBox="0 0 180 210" role="img" aria-label="${rec.name} 默认样式图">
+      <rect x="0" y="0" width="180" height="210" rx="20" fill="url(#softBg${index})"></rect>
+      <defs>
+        <linearGradient id="softBg${index}" x1="18" y1="10" x2="156" y2="198" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fff8f2"></stop>
+          <stop offset="0.55" stop-color="${secondary}"></stop>
+          <stop offset="1" stop-color="#efdec6"></stop>
+        </linearGradient>
+        <radialGradient id="shine${index}" cx="35%" cy="28%" r="65%">
+          <stop stop-color="#fff" stop-opacity="0.92"></stop>
+          <stop offset="0.28" stop-color="#fff" stop-opacity="0.5"></stop>
+          <stop offset="1" stop-color="${primary}" stop-opacity="0.74"></stop>
+        </radialGradient>
+      </defs>
+      <ellipse cx="90" cy="109" rx="52" ry="70" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="5"></ellipse>
+      <ellipse cx="90" cy="109" rx="42" ry="59" fill="rgba(255,255,255,0.13)" stroke="rgba(185,122,118,0.12)" stroke-width="2"></ellipse>
+      ${Array.from({ length: 18 }).map((_, bead) => {
+        const angle = (bead / 18) * Math.PI * 2 - Math.PI / 2 + beadOffset / 100;
+        const x = 90 + Math.cos(angle) * 48;
+        const y = 109 + Math.sin(angle) * 64;
+        const radius = bead % 3 === 0 ? 7 : 6;
+        const fill = bead % 4 === 0 ? accent : bead % 2 === 0 ? primary : "url(#shine" + index + ")";
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${radius}" fill="${fill}" opacity="0.92"></circle>`;
+      }).join("")}
+      <path d="M79 113l17-17 14 14-17 17z" fill="#fff" opacity="0.74"></path>
+      <circle cx="115" cy="93" r="13" fill="#fff" opacity="0.7"></circle>
+      <ellipse cx="60" cy="72" rx="18" ry="13" transform="rotate(-42 60 72)" fill="#fff" opacity="0.82"></ellipse>
+      <path d="M42 168c26 18 70 19 98 0" fill="none" stroke="#fff" stroke-width="2" opacity="0.42"></path>
+    </svg>
+  </div>`;
+}
+
+function renderRecommendations() {
+  const a = state.currentAnalysis;
+  if (!a) return;
+  const filtered = state.activeColor ? a.recommendations.map((rec, index) => ({ rec, index })).filter(({ rec }) => rec.colors.includes(state.activeColor)) : a.recommendations.map((rec, index) => ({ rec, index }));
+  if (!filtered.length) {
+    $("crystalRecommendations").innerHTML = `<div class="empty-state compact">当前幸运色暂无直接匹配方案，可取消筛选查看全部推荐。</div>`;
+    return;
+  }
+  $("crystalRecommendations").innerHTML = filtered.map(({ rec, index }) => {
+    return `<article class="rec-card">
+      ${renderCrystalArtwork(rec, index)}
+      <div class="rec-content">
+        <h4>方案${["一", "二", "三"][index]}：${rec.name}</h4>
+        <div class="keyword-row"><span class="tag">${rec.element}</span>${rec.colors.map((c) => `<span class="tag">${c}</span>`).join("")}${rec.keywords.map((k) => `<span class="tag">${k}</span>`).join("")}</div>
+        <p><strong>推荐水晶：</strong>${rec.crystals.join("、")}</p>
+        <p><strong>适合状态：</strong>${rec.suitable}</p>
+        <p><strong>推荐理由：</strong>${rec.reason}</p>
+        <p><strong>搭配建议：</strong>${rec.matching}</p>
+        <div class="rec-actions"><button class="primary-btn" data-add-rec="${index}" type="button">加入 SKU 货盘</button></div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function handleCrystalSubmit(event) {
+  event.preventDefault();
+  const birthday = $("crystalBirthday").value;
+  if (!birthday) return toast("请先填写公历生日");
+  state.activeColor = "";
+  state.currentAnalysis = analyzeCrystal({
+    customerName: $("crystalCustomerName").value.trim(),
+    gender: $("crystalGender").value,
+    birthday,
+    birthTime: $("crystalBirthTime").value,
+    birthPlace: $("crystalBirthPlace").value.trim()
+  });
+  $("crystalReport").classList.remove("active");
+  $("printReportBtn").disabled = true;
+  renderAnalysis();
+  toast("生日水晶分析已生成");
+}
+
+async function saveAnalysisToCustomer() {
+  const a = state.currentAnalysis;
+  if (!a) return;
+  const customerName = a.customerName || `生日顾客-${a.birthday}`;
+  const record = {
+    analysisId: `CA-${Date.now()}`,
+    customerName,
+    birthday: a.birthday,
+    gender: a.gender,
+    analysisTime: a.analysisTime,
+    zodiac: a.zodiac,
+    mainElement: a.mainElement,
+    assistElement: a.assistElement,
+    avoidElement: a.avoidElement,
+    recommendedCrystals: a.recommendedCrystals,
+    recommendedColors: a.luckyColors,
+    recommendations: a.recommendations.map((r) => r.name),
+    note: a.advice
+  };
+  await put("crystalAnalyses", record);
+  if (!state.customers.some((c) => c.customerName === customerName)) {
+    await put("customers", {
+      customerId: `CU-${Date.now()}`,
+      customerName,
+      phoneOrWechat: "",
+      preferenceStyle: "生日定制 / 五行定制",
+      nailSize: "",
+      wristSize: "",
+      ringSize: "",
+      totalSpent: 0,
+      orderCount: 0,
+      lastPurchaseDate: "",
+      note: `生日：${a.birthday}。推荐五行：${a.mainElement}、${a.assistElement}。推荐水晶：${a.recommendedCrystals.join("、")}`,
+      createdAt: nowText()
+    });
+  }
+  await loadAll();
+  toast("已保存到顾客记录");
+}
+
+function generateReport() {
+  const a = state.currentAnalysis;
+  if (!a) return;
+  $("crystalReport").classList.add("active");
+  $("printReportBtn").disabled = false;
+  $("crystalReport").innerHTML = `
+    <div class="report-header">
+      <div>
+        <p class="eyebrow">月野 LUNALAB</p>
+        <h2>顾客水晶推荐报告</h2>
+      </div>
+      <div class="muted">生成时间：${a.analysisTime}</div>
+    </div>
+    <div class="report-section">
+      <h4>基础信息</h4>
+      <p>${a.customerName || "未填写姓名"} · 生日 ${a.birthday} · 生肖 ${a.zodiac} · ${a.season}</p>
+    </div>
+    <div class="report-section">
+      <h4>五行分析</h4>
+      <p>${a.seasonText}</p>
+      <p>从五行能量角度参考，可优先关注 ${a.mainElement} 与 ${a.assistElement} 相关的颜色和水晶；${a.avoidElement} 类元素不必过多叠加。</p>
+    </div>
+    <div class="report-section">
+      <h4>幸运颜色与推荐水晶</h4>
+      <p>幸运颜色：${a.luckyColors.join("、")}</p>
+      <p>推荐水晶：${a.recommendedCrystals.join("、")}</p>
+    </div>
+    <div class="report-section">
+      <h4>推荐手链方案</h4>
+      ${a.recommendations.map((rec) => `<p><strong>${rec.name}</strong>：${rec.crystals.join("、")}。${rec.reason} ${rec.matching}</p>`).join("")}
+    </div>
+    <div class="report-section">
+      <h4>日常佩戴与净化建议</h4>
+      <p>日常可根据穿搭选择一款主手链，不需要同时佩戴过多。建议定期用柔软布料清洁，避免长时间接触水、香水和化学清洁剂；需要仪式感时，可放在干净布面或月光下静置。</p>
+    </div>
+    <div class="report-section">
+      <h4>温馨说明</h4>
+      <p>本分析基于中国传统文化、五行与象征意义进行整理，仅作为水晶搭配与审美参考，不作为专业命理、医疗或投资建议。</p>
+    </div>
+  `;
+  $("crystalReport").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function exportData() {
+  const backup = {
+    exportedAt: nowText(),
+    products: state.products,
+    sales: state.sales,
+    customers: state.customers,
+    restocks: state.restocks,
+    crystalAnalyses: state.crystalAnalyses
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `lunalab-backup-${todayKey()}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+async function importData() {
+  const file = $("importFile").files[0];
+  if (!file) return toast("请先选择 JSON 文件");
+  if (!confirm("导入会覆盖当前数据，请确认已备份。")) return;
+  const text = await file.text();
+  const data = JSON.parse(text);
+  for (const store of ["products", "sales", "customers", "restocks", "crystalAnalyses"]) await clearStore(store);
+  for (const item of data.products || []) await put("products", item);
+  for (const item of data.sales || []) await put("sales", item);
+  for (const item of data.customers || []) await put("customers", item);
+  for (const item of data.restocks || []) await put("restocks", item);
+  for (const item of data.crystalAnalyses || []) await put("crystalAnalyses", item);
+  await loadAll();
+  toast("数据已恢复");
+}
+
+function emptyRow(colspan, text) {
+  return `<tr><td colspan="${colspan}" class="muted">${text}</td></tr>`;
+}
+
+async function seedDemo() {
+  if (state.products.length && !confirm("已有商品数据，仍要载入示例吗？")) return;
+  const demo = [
+    { skuType: "SJ", productName: "白水晶净化手链", category: "水晶", style: "韩系 / 清透", color: "白色", material: "白水晶", costPrice: 58, tagPrice: 168, stockQty: 3, initialStock: 3 },
+    { skuType: "SC", productName: "海蓝宝平衡手链", category: "水晶", style: "温柔 / 清冷", color: "蓝色", material: "海蓝宝", costPrice: 86, tagPrice: 238, stockQty: 2, initialStock: 2 },
+    { skuType: "JY", productName: "奶油蝴蝶结穿戴甲", category: "穿戴甲", style: "温柔 / 甜酷", color: "奶油白", material: "树脂", costPrice: 29, tagPrice: 99, stockQty: 4, initialStock: 4 },
+    { skuType: "ES", productName: "珍珠月光耳饰", category: "饰品", style: "轻奢 / 通勤", color: "米色", material: "珍珠 / 合金", costPrice: 18, tagPrice: 79, stockQty: 1, initialStock: 1 }
+  ];
+  for (const item of demo) {
+    const product = {
+      ...item,
+      skuId: await generateSku(item.skuType),
+      skuTypeLabel: getSkuTypeLabel(item.skuType),
+      size: "",
+      length: "",
+      soldQty: 0,
+      status: "在售",
+      supplier: "示例货源",
+      purchaseDate: todayKey(),
+      note: "示例商品，可删除或覆盖。",
+      image: "",
+      createdAt: nowText()
+    };
+    product.status = productStatusFromStock(product);
+    state.products.push(product);
+    await put("products", product);
+  }
+  await loadAll();
+  toast("示例商品已载入");
+}
+
+function setupEvents() {
+  setupNav();
+  $("productForm").addEventListener("submit", handleProductSubmit);
+  $("skuType").addEventListener("change", syncCategoryWithSkuType);
+  $("customerForm").addEventListener("submit", handleCustomerSubmit);
+  $("crystalForm").addEventListener("submit", handleCrystalSubmit);
+  $("seedDemoBtn").addEventListener("click", seedDemo);
+  $("saleSkuSelect").addEventListener("change", updateSaleDefaultPrice);
+  $("saleQty").addEventListener("input", updateSaleDefaultPrice);
+  $("addSaleItemBtn").addEventListener("click", addSaleItem);
+  $("clearSaleBtn").addEventListener("click", () => { state.saleCart = []; renderSaleCart(); });
+  $("completeSaleBtn").addEventListener("click", completeSale);
+  $("saveAnalysisBtn").addEventListener("click", saveAnalysisToCustomer);
+  $("generateReportBtn").addEventListener("click", generateReport);
+  $("printReportBtn").addEventListener("click", () => window.print());
+  $("exportBtn").addEventListener("click", exportData);
+  $("importBtn").addEventListener("click", importData);
+  document.body.addEventListener("click", async (event) => {
+    const cartIndex = event.target.closest("[data-remove-cart]")?.dataset.removeCart;
+    if (cartIndex !== undefined) {
+      state.saleCart.splice(Number(cartIndex), 1);
+      renderSaleCart();
+    }
+    const saleId = event.target.closest("[data-delete-sale]")?.dataset.deleteSale;
+    if (saleId) await deleteSale(saleId);
+    const saveStockId = event.target.closest("[data-save-stock]")?.dataset.saveStock;
+    if (saveStockId) await saveStock(saveStockId);
+    const recIndex = event.target.closest("[data-add-rec]")?.dataset.addRec;
+    if (recIndex !== undefined && state.currentAnalysis) prefillProductFromRecommendation(state.currentAnalysis.recommendations[Number(recIndex)]);
+    const color = event.target.closest("[data-color-filter]")?.dataset.colorFilter;
+    if (color) {
+      state.activeColor = state.activeColor === color ? "" : color;
+      renderLuckyColors();
+      renderRecommendations();
+    }
+  });
+  ["skuSearch", "skuCategoryFilter", "skuStatusFilter"].forEach((id) => $(id).addEventListener("input", renderSkuTable));
+  ["salesDateFilter", "salesCategoryFilter", "salesSkuSearch", "salesCustomerSearch", "salesChannelFilter"].forEach((id) => $(id).addEventListener("input", renderSalesTable));
+  ["inventorySearch", "inventoryCategoryFilter", "inventoryStatusFilter"].forEach((id) => $(id).addEventListener("input", renderInventory));
+  $("customerSearch").addEventListener("input", renderCustomers);
+}
+
+async function init() {
+  setupSelects();
+  setupEvents();
+  syncCategoryWithSkuType();
+  $("status").value = "在售";
+  try {
+    state.db = await openDB();
+    state.storageMode = "indexedDB";
+  } catch (error) {
+    console.warn("IndexedDB unavailable, using localStorage fallback.", error);
+    state.storageMode = "localStorage";
+  }
+  await loadAll();
+}
+
+init().catch((error) => {
+  console.error(error);
+  toast("初始化失败，请检查浏览器是否允许本地网页存储");
+});
+
+</script>
+</body>
+</html>
